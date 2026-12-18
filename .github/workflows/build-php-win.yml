@@ -12,17 +12,6 @@ on:
     # Every Friday at midnight UTC (matches the mobile build trigger).
     - cron: '0 0 * * 5'
   workflow_dispatch:
-    inputs:
-      version:
-        description: 'PHP version to build'
-        type: choice
-        options:
-          - all
-          - "8.3"
-          - "8.4"
-          - "8.5"
-          - "8.6"
-        default: all
 
 env:
   SPC_VERSION: 2.8.5
@@ -39,19 +28,16 @@ jobs:
   build:
     name: ${{ matrix.version }} ${{ matrix.os }}
     runs-on: ${{ matrix.os }}
-
     strategy:
       fail-fast: false
       matrix:
-    version: ["8.3"]
-            # windows-2025 now ships VS 2026 only, and SPC 2.8.5's doctor only
-        # finds VS 2019/2022. Stay on windows-2022 until SPC supports VS 2026.
+        version: ["8.3"]
+        # Use Windows 2022 for Visual Studio 2022 compatibility
         os: [windows-2022]
         include:
           - os: windows-2022
             arch: x64
             spc_asset: spc-windows-x64.exe
-
     steps:
       - uses: actions/checkout@v6
 
