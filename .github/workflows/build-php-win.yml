@@ -70,6 +70,14 @@ jobs:
           extensions: curl, openssl, mbstring, sodium, tokenizer, filter
           ini-values: memory_limit=-1
 
+      - name: Check Visual Studio
+        shell: pwsh
+        run: |
+          Write-Host "Checking Visual Studio installation..."
+          Get-Command cl.exe -ErrorAction SilentlyContinue
+          Get-ChildItem "C:\Program Files\Microsoft Visual Studio" -ErrorAction SilentlyContinue
+          Get-ChildItem Env: | Where-Object Name -Match 'VS|VC'
+          
       - name: SPC doctor
         run: |
           cd ../static-php-cli
